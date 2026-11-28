@@ -1,6 +1,8 @@
+# Every command runs Hugo through netlify-hugo.sh, which makes sure it is the
+# extended edition of HUGO_VERSION. See that file for why.
 [build]
   publish = "public"
-  command = "hugo --gc --minify"
+  command = "bash netlify-hugo.sh --gc --minify"
 
   [build.environment]
     HUGO_VERSION = "0.147.8"
@@ -10,16 +12,16 @@
   HUGO_ENABLEGITINFO = "true"
 
 [context.split1]
-  command = "hugo --gc --minify --enableGitInfo"
+  command = "bash netlify-hugo.sh --gc --minify --enableGitInfo"
 
   [context.split1.environment]
     HUGO_ENV = "production"
 
 [context.deploy-preview]
-  command = "hugo --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
+  command = "bash netlify-hugo.sh --gc --minify --buildFuture -b $DEPLOY_PRIME_URL"
 
 [context.branch-deploy]
-  command = "hugo --gc --minify -b $DEPLOY_PRIME_URL"
+  command = "bash netlify-hugo.sh --gc --minify -b $DEPLOY_PRIME_URL"
 
 [context.next.environment]
   HUGO_ENABLEGITINFO = "true"
