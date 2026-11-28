@@ -1,7 +1,6 @@
 {{ define "main" }}
 {{- $hero := .Params.hero -}}
-{{- $upcoming := where (where site.RegularPages "Section" "events") "Date" ">=" now -}}
-{{- $upcoming = sort $upcoming "Date" "asc" -}}
+{{- $upcoming := (partial "events-split.html" (where site.RegularPages "Section" "events")).upcoming -}}
 {{- /* PyPodcats: feature latest full episodes instead of blog posts */ -}}
 {{- $posts := first 3 (where (where site.RegularPages "Section" "episodes") "Params.episode_type" "!=" "trailer") -}}
 {{- $teamSec := partial "section.html" "team" -}}
@@ -66,12 +65,12 @@
       <span class="g-badge g-badge--soft"><i class="fa-solid fa-calendar" aria-hidden="true"></i> {{ i18n "nextMeetup" }}</span>
       <h2 style="margin:0">{{ .Title }}</h2>
       <div class="g-meta-line">
-        <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> {{ .Date | time.Format ":date_full" }}{{ with .Params.time }} · {{ . }}{{ end }}</span>
+        <span><i class="fa-solid fa-calendar-day" aria-hidden="true"></i> {{ partial "event-date-text.html" (dict "page" . "style" "full") }}{{ with .Params.time }} · {{ . }}{{ end }}</span>
         <span><i class="fa-solid fa-location-dot" aria-hidden="true"></i> {{ $vp := "" }}{{ with .Params.venueRef }}{{ $vp = site.GetPage (print "/venues/" .) }}{{ end }}{{ if $vp }}{{ $vp.Title }}{{ else }}{{ with .Params.venue }}{{ . }}{{ else }}{{ i18n "venueTba" }}{{ end }}{{ end }}</span>
       </div>
       <p style="margin:0;color:var(--text-muted);max-width:34rem">{{ .Description | default .Summary }}</p>
       <div class="g-row">
-        {{ with .Params.rsvp }}<a class="g-btn g-btn--primary" href="{{ . }}"><i class="fa-solid fa-calendar" aria-hidden="true"></i> {{ i18n "rsvpExternal" }}</a>{{ end }}
+        {{ if ne .Params.planning true }}{{ with .Params.rsvp }}<a class="g-btn g-btn--primary" href="{{ partial "rel-href.html" . }}"><i class="fa-solid fa-calendar" aria-hidden="true"></i> {{ i18n "rsvpExternal" }}</a>{{ end }}{{ end }}
         <a class="g-btn g-btn--outline" href="{{ "events/" | relLangURL }}">{{ i18n "allEvents" }}</a>
       </div>
     </div>
